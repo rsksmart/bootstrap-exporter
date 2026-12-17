@@ -6,7 +6,7 @@ WORKDIR /workspace
 COPY ./exporter/ ./
 COPY start.sh .
 
-RUN gradle distZip --no-daemon
+RUN ./gradlew distZip --no-daemon
 RUN unzip build/distributions/exporter-0.0.1.zip
 RUN chmod +x exporter-0.0.1/bin/exporter
 
