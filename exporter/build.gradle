@@ -2,15 +2,21 @@ plugins {
   id 'application'
 }
 
-sourceCompatibility = 17
-targetCompatibility = 17
 version = '0.0.1'
-mainClassName = 'co.rsk.core.db.bootstrap.FileExporter'
+
+java {
+  sourceCompatibility = JavaVersion.VERSION_17
+  targetCompatibility = JavaVersion.VERSION_17
+}
+
+application {
+  mainClass = 'co.rsk.core.db.bootstrap.FileExporter'
+}
 
 repositories {
   mavenCentral()
   maven {
-    url "https://deps.rsklabs.io"
+    url = "https://deps.rsklabs.io"
   }
 }
 
@@ -25,6 +31,7 @@ dependencies {
 
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.9.3'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.9.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.9.3'
     testImplementation 'org.mockito:mockito-inline:5.2.0'
 }
 
